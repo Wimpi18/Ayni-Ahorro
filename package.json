@@ -7,7 +7,9 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro check && astro build",
     "preview": "astro preview --host 0.0.0.0",
-    "check": "astro check"
+    "check": "astro check",
+    "test:agente": "node --test \"supabase/functions/_shared/agente/*.test.ts\"",
+    "check:funciones": "cd supabase/functions && npx -y deno@2.9.9 check --no-lock --node-modules-dir=none agente-web/index.ts agente-whatsapp/index.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.8",

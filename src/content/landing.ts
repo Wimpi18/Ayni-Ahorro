@@ -4,19 +4,20 @@ export const landing = {
   seo: {
     title: 'Ayni Ahorro · El pasanaco, con más confianza',
     description:
-      'Estamos creando una nueva forma de organizar el pasanaco: personas verificadas, turnos claros y ahorro en comunidad. Súmate a la lista de espera.',
+      'El pasanaco con personas verificadas, turnos claros y cada pago a la vista. Regístrate y únete a un grupo.',
   },
   nav: [
     { label: 'Cómo funciona', href: '#como-funciona' },
     { label: 'Tus dudas', href: '#preguntas' },
   ],
-  cta: 'Quiero enterarme',
+  cta: 'Registrarme',
+  ctaShort: 'Registrarme',
   hero: {
     firstLine: 'El pasanaco de siempre.',
     secondLine: 'Con más confianza.',
     description:
-      'Volver a ahorrar en grupo debería sentirse bien. Estamos creando un pasanaco con personas verificadas y turnos claros.',
-    status: 'Estamos construyendo Ayni Ahorro. Sé parte desde el inicio.',
+      'Volver a ahorrar en grupo debería sentirse bien. En Ayni Ahorro juegas pasanaco con personas verificadas, turnos claros y cada pago a la vista.',
+    status: 'Grupos de 5 personas, Bs 100 por semana.',
   },
   waitlist: {
     label: 'Tu correo electrónico',
@@ -33,8 +34,8 @@ export const landing = {
   },
   round: {
     label: 'Así gira un pasanaco',
-    note: 'Un ejemplo de 6 personas. Cada una recibe el fondo en su turno.',
-    people: ['Tú', 'Ana', 'Luis', 'María', 'José', 'Sofía'],
+    note: 'Un grupo de 5 personas. Cada una recibe Bs 400 en su turno.',
+    people: ['Tú', 'Ana', 'Luis', 'María', 'José'],
     centerLabel: 'Un fondo',
     centerTitle: 'compartido',
     selectedPrefix: 'Turno',
@@ -43,19 +44,19 @@ export const landing = {
   },
   steps: {
     title: 'La misma idea.\nMejor organizada.',
-    intro: 'Así queremos que funcione Ayni Ahorro.',
+    intro: 'Así funciona Ayni Ahorro.',
     items: [
       {
         title: 'Personas, no desconocidos.',
-        description: 'Verifica tu identidad y conoce quiénes forman tu grupo.',
+        description: 'Todos verifican su identidad con carnet y selfie. Antes de unirte, ves quiénes forman tu grupo.',
       },
       {
         title: 'Las reglas, desde el inicio.',
-        description: 'Un monto, una frecuencia y un turno claros para todos.',
+        description: '5 personas, Bs 100 por semana y un turno claro para cada una.',
       },
       {
         title: 'Ahorrar es un esfuerzo compartido.',
-        description: 'Cada persona aporta. En cada turno, una recibe el fondo.',
+        description: 'Cada uno paga directo al QR de quien cobra y sube su comprobante. Todos ven quién ya pagó.',
       },
     ],
   },
@@ -70,24 +71,41 @@ export const landing = {
       {
         question: '¿Ya puedo usar Ayni Ahorro?',
         answer:
-          'Todavía no. Estamos desarrollando la plataforma. Puedes dejar tu correo en la lista de espera y te avisaremos cuando esté lista para dar el siguiente paso.',
+          'Sí. Te registras con tu email, verificas tu identidad con tu carnet y una selfie, subes el QR de cobro de tu banco y eliges un grupo abierto. No hace falta descargar nada de Play Store.',
       },
       {
-        question: '¿Cómo buscan reducir el riesgo?',
+        question: '¿Y si alguien no paga?',
         answer:
-          'La propuesta combina verificación de identidad, reglas de grupo claras e historial de cumplimiento. Esto busca reducir el riesgo; no significa que podamos garantizar que nunca habrá un incumplimiento.',
+          'Todos se verifican con carnet y selfie, y cada pago queda con su comprobante. Si alguien se atrasa, lo contacta el equipo de Ayni. Si no paga ni responde, lo expulsamos y Ayni cubre las cuotas que dejó de pagar. Esto reduce el riesgo, pero no podemos prometer que nunca habrá un incumplimiento.',
       },
       {
         question: '¿Ayni Ahorro es un banco o una billetera?',
         answer:
-          'No. Es una propuesta de coordinación de grupos de ahorro rotativo. Estamos definiendo el mecanismo de pagos y las condiciones finales, y los explicaremos antes del lanzamiento.',
+          'No. Ayni no recibe ni guarda la plata de las cuotas: cada jugador paga directo al QR de quien cobra. Ayni cobra una comisión única por ciclo, según tu turno: de Bs 28 en el primero a Bs 12 en el último.',
       },
     ],
   },
   closing: {
     title: 'La próxima ronda\npuede empezar contigo.',
-    description: 'Déjanos tu correo. Te avisamos cuando estemos listos.',
-    cta: 'Sumarme a la lista',
+    description: 'Regístrate, verifica tu identidad y súmate a un grupo.',
+    cta: 'Registrarme',
+  },
+  chat: {
+    open: '¿Dudas? Pregúntanos',
+    title: 'Asistente de Ayni',
+    close: 'Cerrar el chat',
+    disclosure:
+      'Asistente automático: puede equivocarse. Si lo necesitas, te pasa con una persona del equipo.',
+    privacyLabel: 'Privacidad',
+    welcome:
+      '¡Hola! 👋 Soy el asistente de Ayni Ahorro. Te cuento cómo funciona el pasanaco con Ayni y respondo tus dudas. ¿Qué te gustaría saber?',
+    placeholder: 'Escribe tu pregunta',
+    send: 'Enviar',
+    sending: 'Escribiendo…',
+    whatsapp: 'Seguir por WhatsApp',
+    whatsappMessage: 'Hola, vengo del chat de la página de Ayni Ahorro y tengo una consulta.',
+    error: 'No pude conectarme. Revisa tu internet e inténtalo de nuevo.',
+    restart: 'Empezar de nuevo',
   },
   footer: {
     tagline: 'Ahorrar juntos. Volver a confiar.',
