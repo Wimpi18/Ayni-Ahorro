@@ -38,6 +38,7 @@ h2 > span { display: block; }
 .hero-lower { display: grid; grid-template-columns: 1.12fr 1fr; gap: 72px; align-items: center; margin-top: 24px; }
 .hero-copy { padding-block: 28px; }
 .hero-description { font-size: 19px; line-height: 1.65; max-width: 43ch; color: var(--muted); }
+.hero-cta { margin-top: 28px; }
 .waitlist { margin-top: 30px; scroll-margin-top: 80px; }
 .form-fields { display: flex; gap: 8px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--white); }
 .form-fields:focus-within { border-color: var(--navy); }
@@ -67,7 +68,7 @@ h2 > span { display: block; }
 .community-symbol { margin-bottom: 13px; color: var(--green); }
 .round-center > span { font-size: 15px; }
 .round-center > strong { font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
-.round-person { position: absolute; left: calc(50% + sin(var(--position) * 60deg) * 38.5%); top: calc(50% - cos(var(--position) * 60deg) * 38.5%); transform: translate(-50%, -50%); width: 62px; padding: 0; border: 0; color: var(--navy); background: transparent; }
+.round-person { position: absolute; left: calc(50% + sin(var(--position) * 360deg / var(--count, 6)) * 38.5%); top: calc(50% - cos(var(--position) * 360deg / var(--count, 6)) * 38.5%); transform: translate(-50%, -50%); width: 62px; padding: 0; border: 0; color: var(--navy); background: transparent; }
 .person-number { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto; background: var(--background); border: 1px solid var(--line-strong); border-radius: 50%; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background 240ms var(--ease-out), border-color 240ms var(--ease-out), transform 240ms var(--ease-out); }
 .person-name { display: block; width: max-content; margin: 5px auto 0; padding: 0 5px; font-size: 12px; font-weight: 600; background: var(--background); }
 .round-person.is-active .person-number { background: var(--yellow); border-color: var(--yellow); transform: scale(1.1); }

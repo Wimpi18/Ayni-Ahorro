@@ -1,0 +1,231 @@
+---
+// Chat con el agente de Ayni. Llama a la Edge Function agente-web.
+// Si falta PUBLIC_AGENTE_URL, el chat no se muestra.
+import { landing } from '../content/landing';
+
+const url = import.meta.env.PUBLIC_AGENTE_URL ?? '';
+const key = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
+const whatsapp = (import.meta.env.PUBLIC_WHATSAPP_EQUIPO ?? '').replace(/\D/g, '');
+const configured = /^https:\/\/[a-z0-9.-]+(:\d+)?\/functions\/v1\/agente-web$/.test(url)
+  || /^http:\/\/(127\.0\.0\.1|localhost):\d+\/functions\/v1\/agente-web$/.test(url);
+const copy = landing.chat;
+const whatsappHref = whatsapp.length >= 8
+  ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(copy.whatsappMessage)}`
+  : '';
+---
+
+{configured && (
+  <div class="chat" id="chat-agente" data-url={url} data-key={key} data-copy={JSON.stringify(copy)}>
+    <button class="chat-launcher button button-primary" type="button" aria-expanded="false" aria-controls="chat-panel">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+      <span>{copy.open}</span>
+    </button>
+
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+      <header class="chat-header">
+        <h2 id="chat-title">{copy.title}</h2>
+        <button class="chat-close" type="button" aria-label={copy.close}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </header>
+      <p class="chat-disclosure">{copy.disclosure} <a href="/privacidad">{copy.privacyLabel}</a>.</p>
+      <ol class="chat-messages" aria-live="polite" aria-relevant="additions"></ol>
+      <form class="chat-form" novalidate>
+        <label class="sr-only" for="chat-input">{copy.placeholder}</label>
+        <textarea id="chat-input" rows="1" maxlength="1000" placeholder={copy.placeholder} required></textarea>
+        <button class="chat-send" type="submit" aria-label={copy.send}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </form>
+      <div class="chat-footer">
+        {whatsappHref && <a class="chat-whatsapp" href={whatsappHref} target="_blank" rel="noopener">{copy.whatsapp}</a>}
+        <button class="chat-restart" type="button">{copy.restart}</button>
+      </div>
+    </section>
+  </div>
+)}
+
+<style>
+  .chat { position: fixed; right: 24px; bottom: 24px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .chat-launcher { min-height: 50px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px; border: 0; border-radius: var(--radius-control); background: var(--navy); color: var(--white); font-size: 14px; font-weight: 700; }
+  .chat-launcher:hover { background: var(--navy-hover); }
+  .chat-panel { width: min(380px, calc(100vw - 32px)); height: min(600px, calc(100dvh - 120px)); display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .chat-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--navy); }
+  .chat-header h2 { font-size: 16px; font-weight: 650; letter-spacing: -.02em; color: var(--white); }
+  .chat-close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--white); }
+  .chat-close:hover { background: var(--navy-hover); }
+  .chat-disclosure { padding: 10px 16px; font-size: 12px; line-height: 1.5; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .chat-messages { flex: 1; overflow-y: auto; margin: 0; padding: 16px; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .chat-messages :global(li) { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .chat-messages :global(li.agente) { align-self: flex-start; background: var(--soft-green); color: var(--navy); border-bottom-left-radius: 4px; }
+  .chat-messages :global(li.usuario) { align-self: flex-end; background: var(--navy); color: var(--white); border-bottom-right-radius: 4px; }
+  .chat-messages :global(li.estado) { align-self: flex-start; background: transparent; color: var(--muted); padding: 0 4px; font-size: 13px; }
+  .chat-messages :global(li.error) { align-self: stretch; max-width: none; background: var(--error-bg); color: var(--error); font-size: 14px; }
+  .chat-messages :global(a) { color: inherit; font-weight: 650; }
+  .chat-form { display: flex; align-items: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  .chat-form textarea { flex: 1; min-height: 44px; max-height: 120px; resize: none; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); font: inherit; font-size: 16px; line-height: 1.4; color: var(--text); background: var(--white); }
+  .chat-form textarea:focus { border-color: var(--navy); }
+  .chat-send { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: var(--radius-control); background: var(--navy); color: var(--white); }
+  .chat-send:hover { background: var(--navy-hover); }
+  .chat-send:disabled { background: var(--disabled); color: var(--muted); cursor: not-allowed; }
+  .chat-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px 12px; }
+  .chat-whatsapp { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .chat-restart { border: 0; background: transparent; padding: 4px 0; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) {
+    .chat { right: 16px; bottom: 16px; left: 16px; }
+    .chat-panel { width: 100%; height: calc(100dvh - 100px); }
+  }
+</style>
+
+<script>
+  import type { landing } from '../content/landing';
+
+  type Rol = 'usuario' | 'agente';
+  interface Guardado { conversacionId: string | null; mensajes: { rol: Rol; texto: string }[] }
+  const CLAVE = 'ayni-chat-v1';
+  const CLAVES_UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+  const raiz = document.querySelector<HTMLElement>('#chat-agente');
+  if (raiz) {
+    const copy = JSON.parse(raiz.dataset.copy!) as typeof landing.chat;
+    const lanzador = raiz.querySelector<HTMLButtonElement>('.chat-launcher')!;
+    const panel = raiz.querySelector<HTMLElement>('.chat-panel')!;
+    const cerrar = raiz.querySelector<HTMLButtonElement>('.chat-close')!;
+    const lista = raiz.querySelector<HTMLOListElement>('.chat-messages')!;
+    const form = raiz.querySelector<HTMLFormElement>('.chat-form')!;
+    const entrada = raiz.querySelector<HTMLTextAreaElement>('#chat-input')!;
+    const enviar = raiz.querySelector<HTMLButtonElement>('.chat-send')!;
+    const reiniciar = raiz.querySelector<HTMLButtonElement>('.chat-restart')!;
+    let enviando = false;
+
+    // Los UTM con los que llegó la persona se guardan una vez, para medir de dónde viene.
+    const params = new URLSearchParams(location.search);
+    const utmUrl = Object.fromEntries(CLAVES_UTM.flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : [])));
+    if (Object.keys(utmUrl).length && !sessionStorage.getItem('ayni-utm')) {
+      sessionStorage.setItem('ayni-utm', JSON.stringify(utmUrl));
+    }
+
+    const leer = (): Guardado => {
+      try {
+        const g = JSON.parse(localStorage.getItem(CLAVE) ?? '');
+        if (g && Array.isArray(g.mensajes)) return g;
+      } catch { /* sin datos guardados */ }
+      return { conversacionId: null, mensajes: [] };
+    };
+    let estado = leer();
+    const guardar = () => localStorage.setItem(CLAVE, JSON.stringify(estado));
+
+    // Convierte los enlaces https del texto en <a>, sin interpretar HTML.
+    const pintarTexto = (li: HTMLElement, texto: string) => {
+      const partes = texto.split(/(https:\/\/[^\s<>"]+)/g);
+      for (const parte of partes) {
+        if (/^https:\/\//.test(parte)) {
+          const limpio = parte.replace(/[.,;:!?)]+$/, '');
+          const a = document.createElement('a');
+          a.href = limpio;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = limpio;
+          li.append(a, parte.slice(limpio.length));
+        } else if (parte) {
+          li.append(parte);
+        }
+      }
+    };
+
+    const agregar = (clase: Rol | 'estado' | 'error', texto: string) => {
+      const li = document.createElement('li');
+      li.className = clase;
+      pintarTexto(li, texto);
+      lista.append(li);
+      lista.scrollTop = lista.scrollHeight;
+      return li;
+    };
+
+    const pintarTodo = () => {
+      lista.replaceChildren();
+      agregar('agente', copy.welcome);
+      for (const m of estado.mensajes) agregar(m.rol, m.texto);
+    };
+
+    const abrir = (abierto: boolean) => {
+      panel.hidden = !abierto;
+      lanzador.hidden = abierto;
+      lanzador.setAttribute('aria-expanded', String(abierto));
+      if (abierto) {
+        if (!lista.childElementCount) pintarTodo();
+        entrada.focus();
+      } else {
+        lanzador.focus();
+      }
+    };
+
+    lanzador.addEventListener('click', () => abrir(true));
+    cerrar.addEventListener('click', () => abrir(false));
+    panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrir(false); });
+    reiniciar.addEventListener('click', () => {
+      estado = { conversacionId: null, mensajes: [] };
+      guardar();
+      pintarTodo();
+      entrada.focus();
+    });
+
+    entrada.addEventListener('input', () => {
+      entrada.style.height = 'auto';
+      entrada.style.height = `${Math.min(entrada.scrollHeight, 120)}px`;
+    });
+    entrada.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const texto = entrada.value.trim();
+      if (enviando || !texto) return;
+      enviando = true;
+      enviar.disabled = true;
+      entrada.value = '';
+      entrada.style.height = 'auto';
+      agregar('usuario', texto);
+      estado.mensajes.push({ rol: 'usuario', texto });
+      guardar();
+      const escribiendo = agregar('estado', copy.sending);
+
+      const controlador = new AbortController();
+      const limite = window.setTimeout(() => controlador.abort(), 45000);
+      try {
+        const res = await fetch(raiz.dataset.url!, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(raiz.dataset.key ? { apikey: raiz.dataset.key } : {}),
+          },
+          body: JSON.stringify({
+            conversacionId: estado.conversacionId,
+            mensaje: texto,
+            utm: JSON.parse(sessionStorage.getItem('ayni-utm') ?? '{}'),
+          }),
+          signal: controlador.signal,
+        });
+        const datos = await res.json().catch(() => ({}));
+        escribiendo.remove();
+        if (typeof datos.respuesta !== 'string') throw new Error('respuesta');
+        if (typeof datos.conversacionId === 'string') estado.conversacionId = datos.conversacionId;
+        agregar('agente', datos.respuesta);
+        estado.mensajes.push({ rol: 'agente', texto: datos.respuesta });
+        guardar();
+      } catch {
+        escribiendo.remove();
+        agregar('error', copy.error);
+      } finally {
+        window.clearTimeout(limite);
+        enviando = false;
+        enviar.disabled = false;
+        entrada.focus();
+      }
+    });
+  }
+</script>

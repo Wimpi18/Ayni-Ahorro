@@ -16,7 +16,7 @@ Personas en Bolivia que conocen el pasanaco y dejaron de participar por estafas,
 
 ## Product Purpose
 
-Presentar una propuesta de coordinación digital de grupos de ahorro rotativo y captar correos para una lista de espera previa al lanzamiento.
+Presentar Ayni Ahorro, resolver dudas (con el chat del agente) y llevar a las personas a registrarse en la app. Si no está definido el enlace de registro, capta correos para la lista de espera.
 
 ## Positioning
 
@@ -28,11 +28,10 @@ Los participantes de un pasanaco aportan periódicamente y reciben el fondo del 
 
 ## Capabilities and Constraints
 
-- Estado confirmado: producto en desarrollo; lista de espera, no registro en la aplicación.
-- Comunicar solo la propuesta general. El mecanismo de pago de la primera versión está por definirse.
-- No prometer débitos automáticos, cobros inmediatos, ausencia de estafas ni rentabilidad.
-- Identidad verificada y reputación son parte de la propuesta futura, no funcionalidades disponibles hoy.
-- Comisiones, sanciones, límites y cronograma del documento inicial pueden cambiar; no tratarlos como condiciones definitivas.
+- Estado: la app está abierta al registro (piloto). La fuente de verdad del producto es la spec y los ADR del repo `Ayni-Ahorro-MVP`; los datos que se muestran aquí y los que usa el agente (`supabase/functions/_shared/agente/conocimiento.ts`) deben coincidir con ella.
+- Grupos del piloto: 5 personas, Bs 100 por semana, pozo de Bs 400. Pagos directos entre jugadores al QR de quien cobra; Ayni no recibe las cuotas.
+- Comisión única por ciclo según el turno (Bs 28 a Bs 12). Ayni cubre las cuotas de los jugadores que expulsa.
+- No prometer débitos automáticos, ausencia de estafas ni rentabilidad, ni usar "garantía", "seguro" o "interés" (revisión legal pendiente).
 - Guardar inscripciones en Supabase. Credenciales públicas pendientes de entrega; las claves privadas nunca pertenecen al navegador.
 - Contenido centralizado y sencillo de actualizar sin editar componentes.
 

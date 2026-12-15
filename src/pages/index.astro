@@ -1,9 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import WaitlistForm from '../components/WaitlistForm.astro';
+import ChatAgente from '../components/ChatAgente.astro';
 import Round from '../components/Round.astro';
 import Arrow from '../components/Arrow.astro';
 import { landing } from '../content/landing';
+
+// Con el enlace de registro, los botones llevan a la app; sin él, se muestra la lista de espera.
+const urlRegistro = (import.meta.env.PUBLIC_URL_REGISTRO ?? '').trim();
+const registroAbierto = /^https:\/\/\S+$/.test(urlRegistro);
+const destinoCta = registroAbierto ? urlRegistro : '#lista-de-espera';
 ---
 
 <Layout title={landing.seo.title} description={landing.seo.description}>
@@ -13,7 +19,7 @@ import { landing } from '../content/landing';
     </a>
     <nav aria-label="Navegación principal">
       {landing.nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a class="nav-cta" href="#lista-de-espera">Sumarme <Arrow /></a>
+      <a class="nav-cta" href={destinoCta}>{registroAbierto ? landing.ctaShort : 'Sumarme'} <Arrow /></a>
     </nav>
   </header>
 
@@ -23,7 +29,9 @@ import { landing } from '../content/landing';
       <div class="hero-lower">
         <div class="hero-copy">
           <p class="hero-description">{landing.hero.description}</p>
-          <WaitlistForm />
+          {registroAbierto
+            ? <a class="button button-primary hero-cta" href={urlRegistro}>{landing.cta}<Arrow /></a>
+            : <WaitlistForm />}
           <p class="development-note"><span aria-hidden="true"></span>{landing.hero.status}</p>
         </div>
         <Round />
@@ -60,7 +68,7 @@ import { landing } from '../content/landing';
     <section class="closing-section" aria-labelledby="closing-title">
       <div class="container closing-layout">
         <div><h2 id="closing-title">{landing.closing.title.split('\n').map((line) => <span>{line}</span>)}</h2><p>{landing.closing.description}</p></div>
-        <a class="button button-yellow" href="#lista-de-espera">{landing.closing.cta}<Arrow /></a>
+        <a class="button button-yellow" href={destinoCta}>{landing.closing.cta}<Arrow /></a>
       </div>
     </section>
   </main>
@@ -69,4 +77,5 @@ import { landing } from '../content/landing';
     <div><a class="footer-brand" href="/">{landing.brand}<span aria-hidden="true">.</span></a><p>{landing.footer.tagline}</p></div>
     <div class="footer-meta"><p>{landing.footer.location}</p><a href="/privacidad">{landing.footer.privacy}</a></div>
   </footer>
+  <ChatAgente />
 </Layout>

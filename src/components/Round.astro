@@ -25,7 +25,7 @@ const copy = landing.round;
       <button
         class:list={['round-person', { 'is-active': index === 0 }]}
         type="button"
-        style={`--position: ${index};`}
+        style={`--position: ${index}; --count: ${copy.people.length};`}
         aria-pressed={index === 0 ? 'true' : 'false'}
         aria-label={`Ver turno ${index + 1}: ${name}`}
         data-index={index}
